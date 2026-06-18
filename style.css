@@ -1,0 +1,220 @@
+/* ==========================================================================
+   1. GLOBAL RESETS & SPECIFIC ROUNDED
+   ========================================================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333333;
+    overflow-x: hidden;
+    background-color: #fafafa;
+}
+
+/* Mengamankan ujung semua gambar (hobi, foto profil, galeri) agar melengkung rapi */
+img {
+    border-radius: 12px !important;
+}
+
+/* ==========================================================================
+   2. FIX KOTAK DETAIL HOBI & KARTU FAVORIT (BIAR GAK MELAR / KEGEDEAN)
+   ========================================================================== */
+
+/* Kotak utama collapse hobi: Kita batasi padding-nya agar tidak membengkak */
+.card-detail-dark {
+    background-color: #262626;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px !important;
+    padding: 20px !important; /* Diperkecil dari 30px agar pas dan proporsional */
+    margin-top: 25px !important;   /* Memberi jarak atas dari tombol */
+    margin-bottom: 25px !important;/* Memberi jarak bawah */
+}
+
+/* Memperbaiki barisan kartu hobi di dalamnya agar ikut melengkung di bawahnya */
+.card-detail-dark .card, 
+.card-detail-dark div[class*="card"] {
+    border-radius: 12px !important;
+    overflow: hidden;
+    margin-bottom: 15px !important;
+}
+
+/* Foto di dalam menu hobi */
+.custom-img-detail {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px !important;
+    margin-top: 15px !important;
+    margin-bottom: 10px !important;
+}
+
+/* ==========================================================================
+   3. NAVBARR & BUTTON SPECIFIC (NAVBAR TETAP RAMPING, TOMBOL MODERN)
+   ========================================================================== */
+
+/* Memastikan navbar tidak ikutan melar atau gemuk */
+.navbar, nav {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+
+/* Pengaturan Tombol Kategori / Collapse */
+.btn-category-dark, .hero .btn, .btn {
+    border-radius: 10px !important; /* Membuat sudut tombol melengkung manis */
+    padding: 12px 24px !important;  /* Jarak dalam tombol yang ideal */
+    margin-top: 10px !important;    /* Spacing antar tombol */
+    margin-bottom: 10px !important;
+}
+
+.btn-category-dark {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-category-dark:hover {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border-color: #ffffff;
+}
+
+/* ==========================================================================
+   4. SPACING MANAGEMENT (JARAK ANTAR BAGIAN HALAMAN)
+   ========================================================================== */
+
+/* Mengatur jarak aman antar section utama biodata */
+section, .py-5 {
+    padding-top: 50px !important;
+    padding-bottom: 50px !important;
+}
+
+.section-title {
+    position: relative;
+    padding-bottom: 20px !important;
+    margin-top: 35px !important;
+    margin-bottom: 50px !important; /* Jarak aman dari judul ke isi konten di bawah */
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background-color: #ffffff !important;
+}
+
+/* --- HERO COMPONENTS --- */
+.hero {
+    min-height: 100vh;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 0;
+}
+
+.title-hero {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-style: italic;
+}
+
+.subtitle-hero {
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    font-weight: 500;
+    color: #e0e0e0;
+}
+
+.hero .btn {
+    border-radius: 30px !important; /* Tombol hero utama berbentuk capsule */
+    margin-top: 30px !important;
+}
+
+.hero .btn:hover {
+    background-color: #ffffff;
+    color: #000000 !important;
+}
+
+/* --- PROFILE COMPONENT --- */
+.profile-frame {
+    width: 160px; 
+    height: 160px;
+    border-radius: 50% !important; /* Menjaga frame profil tetap bulat total */
+    padding: 6px;
+    background: linear-gradient(135deg, #555, #222);
+    display: inline-block;
+    margin-top: 45px !important;
+    margin-bottom: 45px !important;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50% !important;
+    border: 3px solid #1a1a1a;
+}
+
+.style-divider {
+    width: 50px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.2);
+    margin: 30px auto !important;
+}
+
+/* --- TABLE BIODATA COMPONENT --- */
+.table-responsive {
+    padding: 30px !important;
+    background: #ffffff;
+    border-radius: 14px !important; /* Kotak data melengkung rapi */
+    margin-bottom: 45px !important;
+}
+
+.font-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0 !important;
+}
+
+.font-value {
+    font-size: 0.95rem;
+    padding-left: 10px;
+    color: #555555;
+}
+
+.custom-table tr {
+    border-bottom: 1px solid #f1f1f1 !important;
+}
+
+.custom-table tr:last-child {
+    border-bottom: none !important;
+}
+
+.custom-table td {
+    border: none !important;
+}
